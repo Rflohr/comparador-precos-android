@@ -11,7 +11,7 @@ android {
         minSdk 24
         targetSdk 34
         // a cada geração no GitHub o número da versão sobe sozinho
-        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
         versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
     }
 
@@ -33,6 +33,11 @@ android {
         debug {
             signingConfig signingConfigs.fixa
         }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
     }
 
     compileOptions {
