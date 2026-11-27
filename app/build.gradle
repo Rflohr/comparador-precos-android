@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'br.com.rioecf.monitorprecos'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'br.com.rioecf.monitorprecos'
+        minSdk 24
+        targetSdk 34
+        // a cada geração no GitHub o número da versão sobe sozinho
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+
+    // assinatura fixa: permite instalar versões novas por cima sem perder os dados
+    signingConfigs {
+        fixa {
+            storeFile file('monitor-precos.jks')
+            storePassword 'rioecf2026'
+            keyAlias 'monitor'
+            keyPassword 'rioecf2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixa
+        }
+        debug {
+            signingConfig signingConfigs.fixa
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
